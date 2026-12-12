@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YourPlatform | Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff;
+    display: flex;
+}
+
+/* LEFT IMAGE SECTION */
+
+.left-section {
+    width: 50%;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
+        url("your-image.jpg") center/cover no-repeat;
+    color: white;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.left-content h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    max-width: 500px;
+    margin-bottom: 18px;
+}
+
+.left-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e5e5e5;
+    max-width: 420px;
+}
+
+.left-footer {
+    font-size: 12px;
+    color: #ddd;
+}
+
+/* RIGHT LOGIN SECTION */
+
+.right-section {
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 410px;
+}
+
+.mobile-logo {
+    display: none;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+.login-container h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+/* SOCIAL BUTTONS */
+
+.social-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    flex: 1;
+    height: 49px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.social-btn:hover {
+    background: #f8f8f8;
+}
+
+.social-btn img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #aaa;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: #eee;
+    flex: 1;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #111;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #777;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* REMEMBER AND FORGOT */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #666;
+}
+
+.form-options a {
+    color: #111;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* SIGN IN */
+
+.signin-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    background: #111;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.signin-btn:hover {
+    background: #333;
+}
+
+.signup-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #888;
+}
+
+.signup-text a {
+    color: #111;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* LOADING SCREEN */
+
+#loadingScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.loader-content {
+    width: 90%;
+    max-width: 350px;
+    padding: 25px;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #eee;
+    border-top: 4px solid #111;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin: 0 auto 25px;
+}
+
+.loader-content h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.loader-content p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.loading-count {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    border-radius: 10px;
+    margin-top: 22px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: #111;
+    transition: width 1s linear;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .left-section {
+        display: none;
+    }
+
+    .right-section {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .mobile-logo {
+        display: block;
+    }
+}
+
+@media(max-width: 480px) {
+    .login-container h2 {
+        font-size: 25px;
+    }
+
+    .social-btn {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT IMAGE SECTION -->
+
+<section class="left-section">
+
+    <div class="logo">YourPlatform.</div>
+
+    <div class="left-content">
+        <h1>Everything you need, all in one place.</h1>
+        <p>
+            Welcome to your personal platform.
+            Sign in to continue and access your dashboard.
+        </p>
+    </div>
+
+    <div class="left-footer">
+        © 2026 YourPlatform. All rights reserved.
+    </div>
+
+</section>
+
+
+<!-- LOGIN SECTION -->
+
+<section class="right-section">
+
+<div class="login-container">
+    <img src="IMG_3543.JPG" alt="" width="100">
+    <div class="mobile-logo">Platform.</div>
+
+    <h2>Welcome back</h2>
+
+    <p class="subtitle">
+        Enter your details to access your account.
+    </p>
+
+
+    <!-- SOCIAL LOGIN OPTIONS -->
+
+    <div class="social-buttons">
+
+        <button type="button" class="social-btn" onclick="socialMessage('Google')">
+            <img src="IMG_7750.JPG" alt="Google">
+            Google
+        </button>
+
+        <button type="button" class="social-btn" onclick="socialMessage('Apple')">
+            <img src="IMG_7749.JPG" alt="Apple">
+            Apple
+        </button>
+
+    </div>
+
+
+    <div class="divider">OR CONTINUE WITH EMAIL</div>
+
+
+    <!-- LOGIN FORM -->
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your email address"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword()"
+                >
+                    Show
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-options">
+
+            <label class="remember">
+                <input type="checkbox">
+                Remember me
+            </label>
+
+            <a href="#" onclick="return false;">Forgot password?</a>
+
+        </div>
+
+
+        <button type="submit" class="signin-btn">
+            Sign In
+        </button>
+
+    </form>
+
+
+    <div class="signup-text">
+        Don't have an account?
+        <a href="#" onclick="return false;">Create account</a>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- 19 SECOND LOADING SCREEN -->
+
+<div id="loadingScreen">
+
+    <div class="loader-content">
+
+        <div class="spinner"></div>
+
+        <h2>Signing you in</h2>
+
+        <p>
+            Please wait while we prepare your account.
+            This will only take a moment.
+        </p>
+
+        <div class="loading-count">
+            <span id="countdown">19</span> seconds remaining
+        </div>
+
+        <div class="loading-bar">
+            <div class="loading-progress" id="progress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* PASSWORD VISIBILITY */
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const toggle = document.querySelector(".toggle-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+
+}
+
+
+/* GOOGLE AND APPLE BUTTONS */
+
+function socialMessage(provider) {
+    alert(provider + " sign-in has not been connected yet.");
+}
+
+
+/* LOGIN AND 19 SECOND LOADING */
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+
+    if (!username) {
+        alert("Please enter your email address.");
+        return;
+    }
+
+    // Save the user's email for the dashboard
+    localStorage.setItem("dashboardUsername", username);
+
+    // Hide the login page and show loading screen
+    document.getElementById("loadingScreen").style.display = "flex";
+
+    const countdown = document.getElementById("countdown");
+    const progress = document.getElementById("progress");
+
+    let seconds = 19;
+
+    countdown.textContent = seconds;
+    progress.style.width = "0%";
+
+    const timer = setInterval(function() {
+
+        seconds--;
+
+        countdown.textContent = seconds;
+
+        progress.style.width = ((19 - seconds) / 19 * 100) + "%";
+
+        if (seconds <= 0) {
+
+            clearInterval(timer);
+
+            window.location.href = "dashboard.html";
+
+        }
+
+    }, 1000);
+
+}
+
+);
+
+</script>
+
+</body>
+</html>
